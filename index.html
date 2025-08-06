@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KayRiuLai Menu</title>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #000;
+      color: white;
+    }
+    h1, h2 {
+      margin: 10px 0;
+    }
+    .section-title {
+      color: gray;
+      font-size: 14px;
+      margin: 25px 0 10px;
+    }
+    .card {
+      background-color: #1c1c1e;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      margin: 10px 0;
+    }
+    .toggle {
+      width: 45px;
+      height: 26px;
+      background-color: #444;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+    }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: white;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: left 0.3s ease;
+    }
+    .toggle.active {
+      background-color: #0a84ff;
+    }
+    .toggle.active::after {
+      left: 21px;
+    }
+    input[type="file"] {
+      color: white;
+      margin-top: 10px;
+    }
+    .hidden { display: none; }
+
+    #okButton {
+      background-color: #0a84ff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-top: 10px;
+      display: none;
+      cursor: pointer;
+    }
+
+    #menuScreen {
+      display: none;
+      background: #000;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    .box {
+      background: #1c1c1e;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    button.menu-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 5px 0;
+      font-weight: bold;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+    .blue { background: #007bff; }
+    .red { background: #dc3545; }
+    footer {
+      font-size: 12px;
+      color: gray;
+      text-align: center;
+      margin-top: 20px;
+    }
+  
+body { font-size: 18px; }
+strong { font-size: 22px !important; }
+/* iOS-style toggle switch */
+.toggle {
+  width: 52px;
+  height: 32px;
+  background-color: #3a3a3c;
+  border-radius: 999px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.toggle::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: left 0.3s ease;
+}
+.toggle.active {
+  background-color: #0a84ff;
+}
+.toggle.active::after {
+  left: 22px;
+}
+</style>
+</head>
+<body>
+<div id="mainScreen">
+<h1>Trang chính</h1>
+<div class="section-title" style=" font-size: 20px;">KayRiuLai</div>
+<div class="card">
+<div class="card-row" style="display: flex; align-items: center; font-size: 20px;">
+<div style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+<svg fill="white" height="28" viewbox="0 0 24 24" width="28" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"></path>
+</svg>
+</div>
+<div style="display: flex; flex-direction: column;">
+<span style="font-weight: bold; font-size: 24px; font-size: 20px;">KayRiuLai</span>
+<span style="color: gray; font-size: 20px; font-size: 20px;">App Của Tao</span>
+</div>
+</div>
+</div>
+<div class="section-title" style=" font-size: 20px;">CÀI ĐẶT</div>
+<div class="card">
+<div class="card-row">
+<span style=" font-size: 20px;">⬇️ Cập nhật phần mềm</span>
+<div class="toggle" id="capnhatToggle" style=""></div></div>
+<div class="card-row">
+<svg fill="#f59e0b" height="24" style="margin-right:8px; transform: rotate(45deg); transform-origin: center;" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9L2 14v2l8-1.5V19l-2 1v1h6v-1l-2-1v-4.5l9-1.5z"></path>
+</svg>
+<span style=" font-size: 20px;">Chế độ Root</span>
+<div class="toggle" id="rootToggle"></div>
+</div>
+</div><div class="card hidden" id="rootSettings">
+<div class="card-row" style="color: #0a84ff; font-weight: bold; display: flex; align-items: center; justify-content: space-between;">
+<div style="display: flex; align-items: center;">
+<svg fill="#0a84ff" height="24" style="margin-right:8px;" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 4H2v16h20V6H12l-2-2z"></path>
+</svg>
+<span id="fileMenuTrigger" style="font-size: 20px;">Cập Nhật Tệp Tin</span>
+</div>
+<svg fill="none" height="20" stroke="#a0a0a0" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<div class="section-title" style="font-size: 20px;">THÔNG BÁO</div>
+<div class="card">
+<a href="https://www.tiktok.com/@obiiyeuemm" style="text-decoration: none; color: white;" target="_blank">
+<div class="card-row" style="font-size: 20px; display: flex; justify-content: space-between; align-items: center;">
+<svg fill="none" height="24" stroke="#ef4444" style="margin-right: 8px;" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V4a2 2 0 10-4 0v1.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 01-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Cài đặt Thông báo</span>
+<span style="font-size: 18px; color: #0a84ff;">Truy cập</span>
+</div>
+</a>
+</div>
+<div class="section-title" style=" font-size: 20px;">LƯU Ý</div>
+<div class="card" style="color: gray; font-size: 14px; font-size: 18px;">
+    Yêu cầu bật Root để khởi động các chức năng có trong ứng dụng
+  </div>
+</div>
+<div id="menuScreen">
+<h2>📱 App Panel iOS 2.0</h2>
+<div class="box"><b>Kay Riu Lai</b><br/>Admin Zalo 0394615632 v1.0</div>
+<div class="box">⚡ Hỗ Trợ IOS Cao Và Thấp<br/><small>Phiên bản thử nghiệm</small></div>
+<div class="box">🔄 Giảm rung tâm<br/><small>Ổn định đường đạn</small></div>
+<div class="box">🎯 Nhẹ tâm<br/><small>Hỗ trợ kéo tâm mượt hơn</small></div>
+<button class="menu-btn blue">✏️ Kích hoạt</button>
+<button class="menu-btn blue">📄 Tối ưu</button>
+<button class="menu-btn blue">🎮 FreeFire Th</button>
+<button class="menu-btn blue">🔥 Free Fire Max</button>
+<button class="menu-btn red">🔒 Khoá</button>
+<button class="menu-btn red">🗑️ Xoá</button>
+<footer>
+    Lưu ý: Đây là App Panel iOS mới nên có thể gặp lỗi.<br/>
+    Liên hệ: 0394615632 - TikTok: Kay Riu Lai
+  </footer>
+</div>
+<div id="fileMenuPopup" style="
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1c1c1e;
+  color: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  font-size: 17px;
+  width: 90%;
+  max-width: 400px;
+  z-index: 9999;
+">
+<div style="border-bottom: 1px solid #333; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;">
+<span>Check thông tin File</span>
+<span style="color: #aaa;">
+<svg fill="#a0a0a0" height="20" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"></path>
+</svg>
+</span>
+</div>
+<label for="hiddenFileInput" style="display: block; border-bottom: 1px solid #333; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+<span>Chọn File Hỗ trợ</span>
+<span style="color: #0a84ff;">
+<svg fill="#0a84ff" height="20" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 4H2v16h20V6H12l-2-2z"></path>
+</svg>
+</span>
+</label>
+<div style="padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;">
+<span>Exx ScFile</span>
+<span style="color: #0a84ff;">
+<svg fill="#0a84ff" height="20" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 20h14v-2H5v2zM12 2l-5.5 5.5h4v6h3v-6h4L12 2z"></path>
+</svg>
+</span>
+</div>
+</div>
+<input id="hiddenFileInput" style="display: none;" type="file"/>
+<script>
+const rootToggle = document.getElementById("rootToggle");
+const rootSettings = document.getElementById("rootSettings");
+
+rootToggle.addEventListener("click", () => {
+  rootToggle.classList.toggle("active");
+  rootSettings.classList.toggle("hidden");
+});
+
+const capnhatToggle = document.getElementById("capnhatToggle");
+if (capnhatToggle) {
+  capnhatToggle.addEventListener("click", () => {
+    capnhatToggle.classList.toggle("active");
+    
+  });
+}
+
+document.getElementById("fileMenuTrigger").addEventListener("click", () => {
+  const popup = document.getElementById("fileMenuPopup");
+  popup.style.display = popup.style.display === "none" ? "block" : "none";
+});
+
+document.addEventListener("click", function(event) {
+  const popup = document.getElementById("fileMenuPopup");
+  const trigger = document.getElementById("fileMenuTrigger");
+  if (!popup.contains(event.target) && event.target !== trigger) {
+    popup.style.display = "none";
+  }
+});
+
+
+document.getElementById("chonFileHoTro").addEventListener("click", () => {
+  document.getElementById("hiddenFileInput").click();
+});
+
+
+document.getElementById("chonFileHoTro").addEventListener("click", () => {
+  document.getElementById("hiddenFileInput").click();
+});
+
+document.getElementById("hiddenFileInput").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+  if (file && file.name.endsWith(".menu.html")) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(e.target.result, "text/html");
+        const bodyContent = doc.body.innerHTML;
+        document.getElementById("menuContentDisplay").innerHTML = bodyContent;
+        
+    };
+    reader.readAsText(file);
+  } else {
+    alert("Vui lòng chọn tệp .menu.html hợp lệ.");
+  }
+});
+</script>
+<input id="hiddenFileInput" style="display: none;" type="file"/><div id="menuContentDisplay" style="margin-top: 20px; color: white;"></div></body>
+</html>
